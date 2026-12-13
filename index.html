@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kampüs Pasaportu 🎓</title>
+  <style>
+    :root {
+      --bordo: #6d1024;
+      --bordo-koyu: #4b0917;
+      --bordo-acik: #991b36;
+      --beyaz: #ffffff;
+      --pembe-beyaz: #fff6f8;
+      --cerceve: #e5c3ca;
+      --metin: #1f1417;
+      --pasif: #6b555b;
+      --basari: #166534;
+      --hata: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--metin);
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.16), transparent 36%),
+        linear-gradient(155deg, var(--bordo-koyu) 0%, var(--bordo) 58%, var(--bordo-acik) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .kart {
+      width: 100%;
+      max-width: 560px;
+      background: var(--beyaz);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      border: 3px solid var(--cerceve);
+    }
+
+    .ust-baslik {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .ust-baslik h1 {
+      margin: 0 0 6px;
+      color: var(--bordo);
+      font-size: 28px;
+    }
+
+    .ust-baslik p {
+      margin: 0;
+      color: var(--pasif);
+      font-size: 14px;
+    }
+
+    .durum-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      background: var(--pembe-beyaz);
+      border: 2px solid var(--cerceve);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .durum-kutu span {
+      display: block;
+      font-size: 12px;
+      color: var(--pasif);
+      margin-bottom: 4px;
+    }
+
+    .durum-kutu strong {
+      font-size: 18px;
+      color: var(--bordo);
+    }
+
+    .ipucu-kutu {
+      background: var(--pembe-beyaz);
+      border-left: 6px solid var(--bordo);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .adim-etiket {
+      display: inline-block;
+      background: var(--bordo);
+      color: var(--beyaz);
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .ipucu-metin {
+      margin: 0;
+      font-size: 18px;
+      font-weight: bold;
+      color: var(--metin);
+      line-height: 1.4;
+    }
+
+    .giris-alani {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    input[type="text"] {
+      flex: 1 1 240px;
+      padding: 13px 14px;
+      font-size: 16px;
+      border: 2px solid var(--bordo);
+      border-radius: 12px;
+      outline: none;
+      background: var(--beyaz);
+      color: var(--metin);
+    }
+
+    input[type="text"]:focus {
+      box-shadow: 0 0 0 3px rgba(109, 16, 36, 0.2);
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-kontrol {
+      background: var(--bordo);
+      color: var(--beyaz);
+    }
+
+    .btn-ipucu {
+      background: var(--beyaz);
+      color: var(--bordo);
+      border: 2px solid var(--bordo);
+      margin-top: 12px;
+      width: 100%;
+    }
+
+    .btn-sifirla {
+      background: transparent;
+      color: var(--bordo);
+      border: 1px solid var(--cerceve);
+      margin-top: 10px;
+      width: 100%;
+      font-size: 13px;
+      padding: 9px;
+    }
+
+    .mesaj {
+      margin-top: 14px;
+      min-height: 24px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .mesaj.basari {
+      color: var(--basari);
+    }
+
+    .mesaj.hata {
+      color: var(--hata);
+    }
+
+    .rozetler {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 2px dashed var(--cerceve);
+    }
+
+    .rozetler h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--bordo);
+    }
+
+    .rozet-liste {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .rozet {
+      background: var(--bordo);
+      color: var(--beyaz);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .bos-rozet {
+      color: var(--pasif);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <main class="kart">
+    <header class="ust-baslik">
+      <h1>🎓 Kampüs Pasaportu</h1>
+      <p>İpuçlarını çöz, kampüsü keşfet ve rozetleri topla! ✨</p>
+    </header>
+
+    <section class="durum-bar" aria-label="Oyun durumu">
+      <div class="durum-kutu">
+        <span>Can ❤️</span>
+        <strong id="canGosterge">❤️❤️❤️</strong>
+      </div>
+      <div class="durum-kutu">
+        <span>Puan ⭐</span>
+        <strong id="puanGosterge">0</strong>
+      </div>
+      <div class="durum-kutu">
+        <span>İstasyon 📍</span>
+        <strong id="adimGosterge">1 / 4</strong>
+      </div>
+    </section>
+
+    <section class="ipucu-kutu">
+      <span class="adim-etiket" id="istasyonEtiket">İSTASYON 1</span>
+      <p class="ipucu-metin" id="ipucuMetin">İpucu yükleniyor...</p>
+    </section>
+
+    <form class="giris-alani" id="cevapForm">
+      <input
+        type="text"
+        id="cevapInput"
+        placeholder="Cevabını yaz (ör: kütüphane)..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" class="btn-kontrol" id="kontrolBtn">Kontrol Et ✅</button>
+    </form>
+
+    <button type="button" class="btn-ipucu" id="ekIpucuBtn">💡 Ek İpucu Al (-10 Puan)</button>
+
+    <div class="mesaj" id="mesajKutusu" role="status" aria-live="polite"></div>
+
+    <section class="rozetler">
+      <h2>🏅 Kazanılan Kampüs Rozetleri</h2>
+      <div class="rozet-liste" id="rozetListe"></div>
+    </section>
+
+    <button type="button" class="btn-sifirla" id="sifirlaBtn">🔄 Oyunu Baştan Başlat</button>
+  </main>
+
+  <script>
+    const KAYIT_ANAHTARI = "kampus_pasaportu_v1";
+
+    const ISTASYONLAR = [
+      {
+        baslik: "İSTASYON 1",
+        ipucu: "💡 İpucu: Sessizce ders çalışmak ve kitap ödünç almak için gittiğin yer.",
+        ekIpucu: "🔍 Ek ipucu: Raflar ve sessizlik kuralları buranın alametifarikasıdır.",
+        cevaplar: ["kutuphane", "kütüphane"],
+        rozet: "📚 Kitap Kurdu"
+      },
+      {
+        baslik: "İSTASYON 2",
+        ipucu: "💡 İpucu: Öğle arasında yemek yiyip arkadaşlarınla buluştuğun alan.",
+        ekIpucu: "🔍 Ek ipucu: Öğrencilerin yemek kartıyla sıra beklediği yer.",
+        cevaplar: ["yemekhane", "kafeterya", "kantin"],
+        rozet: "🍽️ Kampüs Gurmesi"
+      },
+      {
+        baslik: "İSTASYON 3",
+        ipucu: "💡 İpucu: Kulüp etkinliklerinin, konferansların ve törenlerin yapıldığı büyük salon.",
+        ekIpucu: "🔍 Ek ipucu: Sahnesi ve çok sayıda koltuğu bulunan salon.",
+        cevaplar: ["konferans salonu", "oditoryum", "amfi", "salon"],
+        rozet: "🎤 Sahne Kaşifi"
+      },
+      {
+        baslik: "İSTASYON 4",
+        ipucu: "💡 İpucu: Ders programın, kayıtların ve öğrenci belgen için başvurduğun birim.",
+        ekIpucu: "🔍 Ek ipucu: Akademik işlerin resmi olarak yürütüldüğü ofis.",
+        cevaplar: ["ogrenci isleri", "öğrenci işleri"],
+        rozet: "🎓 Kampüs Uzmanı"
+      }
+    ];
+
+    const VARSAYILAN_DURUM = {
+      adimIndex: 0,
+      can: 3,
+      maxCan: 3,
+      puan: 0,
+      rozetler: [],
+      ekIpucuAcik: false,
+      bitti: false
+    };
+
+    let durum = durumYukle();
+
+    const canGosterge = document.getElementById("canGosterge");
+    const puanGosterge = document.getElementById("puanGosterge");
+    const adımGosterge = document.getElementById("adimGosterge");
+    const istasyonEtiket = document.getElementById("istasyonEtiket");
+    const ipucuMetin = document.getElementById("ipucuMetin");
+    const cevapForm = document.getElementById("cevapForm");
+    const cevapInput = document.getElementById("cevapInput");
+    const kontrolBtn = document.getElementById("kontrolBtn");
+    const ekIpucuBtn = document.getElementById("ekIpucuBtn");
+    const mesajKutusu = document.getElementById("mesajKutusu");
+    const rozetListe = document.getElementById("rozetListe");
+    const sifirlaBtn = document.getElementById("sifirlaBtn");
+
+    function durumYukle() {
+      try {
+        const kayit = localStorage.getItem(KAYIT_ANAHTARI);
+        if (!kayit) return { ...VARSAYILAN_DURUM, rozetler: [] };
+        const parsed = JSON.parse(kayit);
+        return {
+          ...VARSAYILAN_DURUM,
+          ...parsed,
+          rozetler: Array.isArray(parsed.rozetler) ? parsed.rozetler : []
+        };
+      } catch (e) {
+        return { ...VARSAYILAN_DURUM, rozetler: [] };
+      }
+    }
+
+    function durumKaydet() {
+      try {
+        localStorage.setItem(KAYIT_ANAHTARI, JSON.stringify(durum));
+      } catch (e) {
+        // Tarayıcı gizli modda veya depolama kapalıysa sayfa çökmeden devam eder
+      }
+    }
+
+    function metinTemizle(metin) {
+      return metin
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+    }
+
+    function kalpMetni(can) {
+      const dolu = Math.max(0, can);
+      return dolu > 0 ? "❤️".repeat(dolu) : "💔 0";
+    }
+
+    function ekranGuncelle() {
+      canGosterge.textContent = kalpMetni(durum.can);
+      puanGosterge.textContent = durum.puan;
+
+      const aktifIstasyon = ISTASYONLAR[durum.adimIndex] || ISTASYONLAR[ISTASYONLAR.length - 1];
+      adımGosterge.textContent = `${Math.min(durum.adimIndex + 1, ISTASYONLAR.length)} / ${ISTASYONLAR.length}`;
+
+      if (durum.bitti && durum.can > 0) {
+        istasyonEtiket.textContent = "TEBRİKLER 🎉";
+        ipucuMetin.textContent = "🏆 Tüm kampüs istasyonlarını tamamladın! Pasaportun hazır.";
+        cevapInput.disabled = true;
+        kontrolBtn.disabled = true;
+        ekIpucuBtn.disabled = true;
+      } else if (durum.can <= 0) {
+        istasyonEtiket.textContent = "CANIN BİTTİ 💔";
+        ipucuMetin.textContent = "😵 Canların tükendi! Aşağıdaki 'Oyunu Baştan Başlat' butonuyla yeniden deneyebilirsin.";
+        cevapInput.disabled = true;
+        kontrolBtn.disabled = true;
+        ekIpucuBtn.disabled = true;
+      } else {
+        istasyonEtiket.textContent = aktifIstasyon.baslik;
+        ipucuMetin.textContent = durum.ekIpucuAcik
+          ? `${aktifIstasyon.ipucu}\n${aktifIstasyon.ekIpucu}`
+          : aktifIstasyon.ipucu;
+        ipucuMetin.style.whiteSpace = "pre-line";
+        cevapInput.disabled = false;
+        kontrolBtn.disabled = false;
+        ekIpucuBtn.disabled = durum.ekIpucuAcik;
+      }
+
+      rozetListe.innerHTML = "";
+      if (durum.rozetler.length === 0) {
+        rozetListe.innerHTML = '<span class="bos-rozet">Henüz rozet kazanılmadı. İlk cevabı bul! ✨</span>';
+      } else {
+        durum.rozetler.forEach((rozetAd) => {
+          const rozetEl = document.createElement("span");
+          rozetEl.className = "rozet";
+          rozetEl.textContent = rozetAd;
+          rozetListe.appendChild(rozetEl);
+        });
+      }
+    }
+
+    function mesajGoster(yazi, tip) {
+      mesajKutusu.textContent = yazi;
+      mesajKutusu.className = `mesaj ${tip}`;
+    }
+
+    cevapForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (durum.bitti || durum.can <= 0) return;
+
+      const girilen = metinTemizle(cevapInput.value);
+      if (!girilen) return;
+
+      const aktifIstasyon = ISTASYONLAR[durum.adimIndex];
+      const dogruMu = aktifIstasyon.cevaplar.some((c) => metinTemizle(c) === girilen);
+
+      if (dogruMu) {
+        durum.puan += 25;
+        if (!durum.rozetler.includes(aktifIstasyon.rozet)) {
+          durum.rozetler.push(aktifIstasyon.rozet);
+        }
+        cevapInput.value = "";
+        durum.ekIpucuAcik = false;
+
+        if (durum.adimIndex + 1 < ISTASYONLAR.length) {
+          durum.adimIndex += 1;
+          mesajGoster(`🎉 Doğru! +25 puan kazandın ve '${aktifIstasyon.rozet}' rozetini aldın. Yeni ipucu açıldı!`, "basari");
+        } else {
+          durum.bitti = true;
+          mesajGoster(`🎊 Harika iş! +25 puan ile son istasyonu da geçtin!`, "basari");
+        }
+      } else {
+        durum.can = Math.max(0, durum.can - 1);
+        durum.puan = Math.max(0, durum.puan - 5);
+        if (durum.can <= 0) {
+          mesajGoster("💔 Yanlış cevap! Son canın da gitti, oyunu baştan başlatabilirsin.", "hata");
+        } else {
+          mesajGoster("❌ Yanlış yer! -1 can ve -5 puan. Tekrar dene!", "hata");
+        }
+      }
+
+      durumKaydet();
+      ekranGuncelle();
+      if (!cevapInput.disabled) cevapInput.focus();
+    });
+
+    ekIpucuBtn.addEventListener("click", function () {
+      if (durum.bitti || durum.can <= 0 || durum.ekIpucuAcik) return;
+      durum.ekIpucuAcik = true;
+      durum.puan = Math.max(0, durum.puan - 10);
+      durumKaydet();
+      ekranGuncelle();
+      mesajGoster("💡 Ek ipucu açıldı (-10 puan).", "basari");
+    });
+
+    sifirlaBtn.addEventListener("click", function () {
+      durum = {
+        ...VARSAYILAN_DURUM,
+        rozetler: [],
+        can: VARSAYILAN_DURUM.maxCan
+      };
+      cevapInput.value = "";
+      mesajGoster("🔄 Oyun sıfırlandı, yeni tura hazırsın!", "basari");
+      durumKaydet();
+      ekranGuncelle();
+      cevapInput.focus();
+    });
+
+    ekranGuncelle();
+  </script>
+</body>
+</html>
