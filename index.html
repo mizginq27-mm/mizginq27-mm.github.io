@@ -9,7 +9,7 @@
 body{margin:0;overflow:hidden;font-family:Arial,sans-serif;background:#9fc6d8;color:white}
 canvas{display:block;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}
-.panel{background:rgba(13,27,39,.88);border:1px solid #ffffff28;border-radius:13px;backdrop-filter:blur(8px)}
+.panel{background:rgba(13,27,39,.9);border:1px solid #ffffff28;border-radius:13px;backdrop-filter:blur(8px)}
 #topbar{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px}
 #brand{padding:10px;font-size:12px;font-weight:bold}
 #stats{padding:8px 12px;font-size:12px;line-height:1.6;text-align:right}
@@ -44,7 +44,7 @@ canvas{display:block;touch-action:none}
  #badges{top:108px;right:12px}
  #hint{bottom:12px;font-size:10px}
  #mobileControls{display:block}
- #lookText{display:block;right:12px;bottom:92px;max-width:105px;text-align:center;line-height:1.4}
+ #lookText{right:12px;bottom:92px;max-width:105px;text-align:center;line-height:1.4}
  #questionBox{top:46%}
  #question{font-size:14px}
 }
@@ -54,11 +54,11 @@ canvas{display:block;touch-action:none}
 
 <div id="startScreen">
  <div id="startCard" class="panel">
-  <div style="font-size:38px">🎓</div>
+  <div style="font-size:42px">🎓</div>
   <h1>İSTE Kampüs Keşfi</h1>
-  <p>İskenderun Teknik Üniversitesi kampüsünü keşfet, soruları cevapla, puan kazan ve rozetlerini tamamla.</p>
-  <p><b>Bilgisayar:</b> WASD veya yön tuşlarıyla hareket et. Fareyi sürükleyerek kamerayı 360° çevir.</p>
-  <p><b>Telefon:</b> Sol alttaki tuşlarla hareket et. Ekranın boş alanını sürükleyerek çevrene bak.</p>
+  <p>Anime karakterimizle kampüsü keşfet! Kütüphane, yemekhane, laboratuvar ve öğrenci alanlarını tanı. Soruları cevapla, puan ve rozet kazan.</p>
+  <p><b>Bilgisayar:</b> WASD veya yön tuşlarıyla hareket et. Fareyi sürükleyerek çevrene bak.</p>
+  <p><b>Telefon:</b> Sol alttaki tuşlarla hareket et. Ekranı sürükleyerek kamerayı döndür.</p>
   <button id="startBtn">KAMPÜSÜ KEŞFET</button>
  </div>
 </div>
@@ -82,14 +82,14 @@ canvas{display:block;touch-action:none}
  <div id="badges">
   <div class="badge" id="b1">🧭</div>
   <div class="badge" id="b2">📚</div>
-  <div class="badge" id="b3">🔬</div>
+  <div class="badge" id="b3">🍽️</div>
   <div class="badge" id="b4">🎓</div>
  </div>
 
- <div id="hint" class="panel">Bir soru noktasına yaklaşarak keşfe başla.</div>
+ <div id="hint" class="panel">Işıklı soru noktalarına yaklaşarak keşfe başla.</div>
 
  <div id="questionBox" class="panel">
-  <div id="questionTitle">KAMPÜS BİLGİ TESTİ</div>
+  <div id="questionTitle">KAMPÜS KEŞİF GÖREVİ</div>
   <div id="question"></div>
   <div id="answers"></div>
   <div id="feedback"></div>
@@ -103,7 +103,7 @@ canvas{display:block;touch-action:none}
    <div></div><div></div><div></div>
   </div>
  </div>
- <div id="lookText">Ekranın boş alanını sürükle ve çevrene bak.</div>
+ <div id="lookText">Ekranı sürükleyerek çevrene bak.</div>
 </div>
 
 <script type="module">
@@ -111,7 +111,7 @@ import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9fc6d8);
-scene.fog=new THREE.Fog(0x9fc6d8,45,145);
+scene.fog=new THREE.Fog(0x9fc6d8,55,160);
 
 const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,250);
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -143,6 +143,8 @@ box(13,.12,115,0,-.08,0,pathMat);
 box(100,.12,10,0,-.07,-5,pathMat);
 box(10,.12,85,-28,-.06,-20,pathMat);
 box(10,.12,85,30,-.06,-20,pathMat);
+box(85,.12,8,0,-.06,35,pathMat);
+box(85,.12,8,0,-.06,-49,pathMat);
 
 function building(x,z,w,d,h,name){
  box(w,h,d,x,h/2,z,wallMat);
@@ -151,28 +153,31 @@ function building(x,z,w,d,h,name){
   box(1.7,2.5,.16,x+xx,2.2,z-d/2-.09,glassMat);
   box(1.7,2.5,.16,x+xx,2.2,z+d/2+.09,glassMat);
  }
- box(w*.38,2.4,.35,x,1.3,z-d/2-.3,darkMat);
+ box(w*.25,2.4,.35,x,1.3,z-d/2-.3,darkMat);
  const canvas=document.createElement('canvas');
  canvas.width=512;canvas.height=128;
  const ctx=canvas.getContext('2d');
  ctx.fillStyle='#1c4d55';ctx.fillRect(0,0,512,128);
- ctx.fillStyle='white';ctx.font='bold 34px Arial';
+ ctx.fillStyle='white';ctx.font='bold 32px Arial';
  ctx.textAlign='center';ctx.fillText(name,256,77);
  const texture=new THREE.CanvasTexture(canvas);
- const signText=new THREE.Mesh(new THREE.PlaneGeometry(w*.53,.65),
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(w*.8,.65),
  new THREE.MeshBasicMaterial({map:texture}));
- signText.position.set(x,h*.68,z-d/2-.47);
- scene.add(signText);
+ sign.position.set(x,h*.68,z-d/2-.47);
+ scene.add(sign);
 }
+
+// Kampüs binaları
 building(0,-34,34,13,9,'İSTE · ÜNİVERSİTE');
 building(-30,-23,18,14,7,'FAKÜLTE');
 building(30,-23,18,14,7,'LABORATUVAR');
 building(-30,17,19,14,6,'KÜTÜPHANE');
 building(30,17,19,14,6,'ÖĞRENCİ İŞLERİ');
-
-box(25,1,1,0,5,24,mat(0x1b4c55));
-box(1,5,1,-12,2.5,24,mat(0x1b4c55));
-box(1,5,1,12,2.5,24,mat(0x1b4c55));
+building(0,36,22,13,6,'YEMEKHANE');
+building(-30,-49,19,12,6,'DERSLİKLER');
+building(30,-49,19,12,6,'SPOR ALANI');
+building(-12,-5,13,10,4,'ÖĞRENCİ KULÜBÜ');
+building(13,-5,13,10,4,'SOSYAL ALAN');
 
 const pool=new THREE.Mesh(new THREE.BoxGeometry(13,.15,5),
  new THREE.MeshStandardMaterial({color:0x55b6c6,metalness:.25,roughness:.2}));
@@ -186,10 +191,10 @@ function tree(x,z){
 }
 for(let i=0;i<24;i++){
  const x=(i%2===0?-1:1)*(18+Math.floor(i/2)%3*7);
- const z=-48+Math.floor(i/2)*8;
+ const z=-55+Math.floor(i/2)*8;
  tree(x,z);
 }
-for(let i=0;i<9;i++){tree(-48+i*12,37);tree(-48+i*12,-58);}
+for(let i=0;i<9;i++){tree(-48+i*12,48);tree(-48+i*12,-62);}
 
 function bench(x,z){
  box(3,.18,.7,x,1,z,mat(0x815b3c));
@@ -198,24 +203,110 @@ function bench(x,z){
  box(.18,1,.18,x+1.2,.5,z,mat(0x3c4646));
 }
 bench(-9,10);bench(9,10);bench(-18,-5);bench(18,-5);
+bench(-10,43);bench(10,43);
 
 function lamp(x,z){
  box(.12,4,.12,x,2,z,mat(0x303d3d));
  const light=new THREE.Mesh(new THREE.SphereGeometry(.28,10,10),mat(0xffe6a2));
  light.position.set(x,4.1,z);scene.add(light);
 }
-for(let z=-40;z<30;z+=12){lamp(-8,z);lamp(8,z);}
+for(let z=-45;z<45;z+=12){lamp(-8,z);lamp(8,z);}
 
+// Anime tarzı kız karakter
+const player=new THREE.Group();
+const avatar=new THREE.Group();
+player.add(avatar);
+
+const skin=mat(0xffd1b5);
+const hair=mat(0x34223f);
+const hairLight=mat(0x59375e);
+const uniform=mat(0x527ca8);
+const skirtMat=mat(0x293c64);
+const white=mat(0xffffff);
+const black=mat(0x20202a);
+const pink=mat(0xe98baf);
+
+function sphere(parent,r,x,y,z,material,sx=1,sy=1,sz=1){
+ const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),material);
+ m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;
+}
+function limb(parent,r1,r2,len,x,y,z,material){
+ const m=new THREE.Mesh(new THREE.CapsuleGeometry(r1,len,4,8),material);
+ m.position.set(x,y,z);parent.add(m);return m;
+}
+
+// Bacaklar ve ayakkabılar
+limb(avatar,.12,.12,.55,-.17,.48,0,skin);
+limb(avatar,.12,.12,.55,.17,.48,0,skin);
+sphere(avatar,.16,-.17,.13,-.04,black,1,.55,1.4);
+sphere(avatar,.16,.17,.13,-.04,black,1,.55,1.4);
+
+// Etek ve gövde
+const skirt=new THREE.Mesh(new THREE.CylinderGeometry(.32,.48,.42,16),skirtMat);
+skirt.position.y=.98;avatar.add(skirt);
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.25,.48,5,12),uniform);
+torso.position.y=1.55;avatar.add(torso);
+
+// Yaka
+const collar=new THREE.Mesh(new THREE.ConeGeometry(.15,.22,4),white);
+collar.position.set(0,1.83,-.2);collar.rotation.x=.4;avatar.add(collar);
+
+// Kollar
+limb(avatar,.105,.105,.55,-.34,1.47,0,uniform);
+limb(avatar,.105,.105,.55,.34,1.47,0,uniform);
+sphere(avatar,.11,-.34,1.13,-.02,skin);
+sphere(avatar,.11,.34,1.13,-.02,skin);
+
+// Boyun ve anime yüzü
+sphere(avatar,.12,0,1.93,0,skin);
+sphere(avatar,.34,0,2.25,0,skin,1,.95,.9);
+
+// Saçın arkası ve üstü
+sphere(avatar,.37,0,2.42,.10,hair,1.05,1.05,1.05);
+sphere(avatar,.27,0,2.63,.02,hairLight,1.1,.55,1);
+
+// Saç tutamları
+for(let i=0;i<5;i++){
+ const lock=new THREE.Mesh(new THREE.ConeGeometry(.13,.65,8),hair);
+ lock.position.set(-.27+i*.135,2.16,-.03);
+ lock.rotation.z=(i-2)*-.13;
+ avatar.add(lock);
+}
+sphere(avatar,.15,-.34,2.22,.02,hair,1,.8,1.2);
+sphere(avatar,.15,.34,2.22,.02,hair,1,.8,1.2);
+
+// Gözler karakterin önünde
+sphere(avatar,.065,-.13,2.29,-.294,black,.65,1.3,.4);
+sphere(avatar,.065,.13,2.29,-.294,black,.65,1.3,.4);
+sphere(avatar,.023,-.14,2.32,-.318,white);
+sphere(avatar,.023,.12,2.32,-.318,white);
+sphere(avatar,.035,-.13,2.17,-.29,pink,.8,.3,.4);
+sphere(avatar,.035,.13,2.17,-.29,pink,.8,.3,.4);
+
+// Sırt çantası
+const bag=new THREE.Mesh(new THREE.BoxGeometry(.48,.58,.2),mat(0x9a547d));
+bag.position.set(0,1.48,.3);avatar.add(bag);
+sphere(avatar,.08,0,1.48,.42,pink,1,1,.4);
+
+player.position.set(0,0,48);
+scene.add(player);
+
+// Sorular: kampüs alanlarına bağlı görevler
 const questions=[
- {title:'KÜTÜPHANE',text:'Üniversite kütüphanesinin temel amacı nedir?',options:['Ders çalışmak ve bilgi kaynaklarına erişmek','Yemek servisi yapmak','Spor karşılaşmaları düzenlemek'],correct:0,explain:'Kütüphaneler öğrencilerin bilgi kaynaklarına ulaşmasını ve araştırma yapmasını sağlar.',pos:[-30,17]},
- {title:'ÖĞRENCİ İŞLERİ',text:'Öğrenci işleri birimi hangi konuda yardımcı olur?',options:['Öğrenci kayıt ve belge işlemlerinde','Kampüs yollarını onarmada','Laboratuvar deneylerinde'],correct:0,explain:'Öğrenci işleri kayıt, belge ve öğrencilik işlemleriyle ilgilenir.',pos:[30,17]},
- {title:'LABORATUVAR',text:'Üniversite laboratuvarlarının temel kullanım amacı nedir?',options:['Uygulama ve deney yapmak','Yemek hazırlamak','Ders programı açıklamak'],correct:0,explain:'Laboratuvarlar teorik bilgilerin uygulama ve deneylerle desteklenmesini sağlar.',pos:[30,-23]},
- {title:'FAKÜLTE',text:'Bir fakültenin temel görevi aşağıdakilerden hangisidir?',options:['Akademik eğitim ve öğretim sunmak','Ulaşım hizmeti vermek','Yemek üretmek'],correct:0,explain:'Fakülteler belirli akademik alanlarda eğitim ve öğretim faaliyetlerini yürütür.',pos:[-30,-23]},
- {title:'ÖĞRENCİ KULÜPLERİ',text:'Üniversite öğrenci kulüpleri öğrencilere ne kazandırır?',options:['İlgi alanlarını geliştirme ve sosyalleşme fırsatı','Sınavlardan muafiyet','Otomatik ders geçme hakkı'],correct:0,explain:'Öğrenci kulüpleri ilgi alanlarını geliştirmeye ve sosyal iletişime katkı sağlar.',pos:[0,-5]}
+ {title:'KÜTÜPHANE',text:'Kütüphaneye hangi amaçla gidilir?',options:['Ders çalışmak ve araştırma yapmak','Yemek yemek','Spor yapmak','Alışveriş yapmak'],correct:0,explain:'Kütüphane, ders çalışmak ve bilgi kaynaklarına ulaşmak için kullanılır.',pos:[-30,8]},
+ {title:'YEMEKHANE',text:'Yemekhanenin temel amacı nedir?',options:['Kitap ödünç vermek','Öğrencilere yemek hizmeti sunmak','Ders işlemek','Sınav yapmak'],correct:1,explain:'Yemekhane öğrencilere yemek hizmeti sunar.',pos:[0,27]},
+ {title:'ÖĞRENCİ İŞLERİ',text:'Öğrenci işleri biriminde hangi işlem yapılabilir?',options:['Öğrenci belgesi almak','Yemek pişirmek','Spor yapmak','Deney yapmak'],correct:0,explain:'Öğrenci işleri kayıt, belge ve öğrencilik işlemlerinde yardımcı olur.',pos:[30,8]},
+ {title:'DERSLİKLER',text:'Üniversitede teorik dersler genellikle nerede işlenir?',options:['Yemekhane','Derslik veya sınıf','Otopark','Spor alanı'],correct:1,explain:'Derslikler, öğretim elemanları ve öğrencilerin ders yaptığı alanlardır.',pos:[-30,-40]},
+ {title:'LABORATUVAR',text:'Laboratuvarların temel kullanım amacı nedir?',options:['Uygulama ve deney yapmak','Yemek yemek','Kitap okumak','Dinlenmek'],correct:0,explain:'Laboratuvarlarda uygulamalı çalışmalar ve deneyler yapılır.',pos:[30,-14]},
+ {title:'SPOR ALANI',text:'Spor alanları öğrencilerin hangi ihtiyacına cevap verir?',options:['Spor ve fiziksel etkinlik','Belge işlemleri','Kitap ödünç alma','Ders kaydı'],correct:0,explain:'Spor alanları fiziksel etkinlik ve hareket için kullanılır.',pos:[30,-40]},
+ {title:'ÖĞRENCİ KULÜPLERİ',text:'Öğrenci kulüpleri ne tür fırsatlar sunar?',options:['Sosyalleşme ve ilgi alanlarını geliştirme','Otomatik ders geçme','Sınavları iptal etme','Yemek servisi'],correct:0,explain:'Kulüpler öğrencilerin ilgi alanlarına yönelik etkinliklere katılmasını sağlar.',pos:[-12,-12]},
+ {title:'SOSYAL ALAN',text:'Kampüsteki sosyal alanlar hangi amaçla kullanılır?',options:['Dinlenmek ve arkadaşlarla vakit geçirmek','Sınav yapmak','Resmî kayıt tutmak','Laboratuvar deneyi yapmak'],correct:0,explain:'Sosyal alanlar öğrencilerin dinlenmesine ve bir araya gelmesine yardımcı olur.',pos:[13,-12]},
+ {title:'FAKÜLTE',text:'Fakültelerin temel görevi nedir?',options:['Akademik eğitim ve öğretim sunmak','Yalnızca yemek hazırlamak','Ulaşım sağlamak','Kitap satmak'],correct:0,explain:'Fakülteler kendi akademik alanlarında eğitim ve öğretim faaliyetleri yürütür.',pos:[-30,-14]},
+ {title:'KAMPÜS YÖNLENDİRMELERİ',text:'Kampüste aradığımız bir binayı bulmak için neye bakmalıyız?',options:['Yönlendirme tabelalarına ve kampüs haritasına','Yemek menüsüne','Ders kitabına','Sınav kâğıdına'],correct:0,explain:'Yönlendirme tabelaları ve haritalar kampüste yolumuzu bulmamıza yardımcı olur.',pos:[0,43]}
 ];
 
 const markers=[];
-questions.forEach((q)=>{
+questions.forEach((q,i)=>{
  const group=new THREE.Group();
  const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.1,8,32),new THREE.MeshBasicMaterial({color:0x55e0bf}));
  ring.rotation.x=Math.PI/2;ring.position.y=.15;group.add(ring);
@@ -223,23 +314,12 @@ questions.forEach((q)=>{
  orb.position.y=1.5;group.add(orb);
  const stem=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,1.2,8),mat(0xffffff));
  stem.position.y=.7;group.add(stem);
- group.position.set(q.pos[0],0,q.pos[1]);scene.add(group);markers.push(group);
+ group.position.set(q.pos[0],0,q.pos[1]);
+ scene.add(group);markers.push(group);
 });
 
-const player=new THREE.Group();
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.8,5,10),mat(0x254e79));
-body.position.y=1;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),mat(0xe5b991));
-head.position.y=1.9;player.add(head);
-player.position.set(0,0,35);scene.add(player);
-
-let yaw=0;
-let pitch=.22;
-let score=0;
-let completed=[];
-let currentQuestion=-1;
-let questionOpen=false;
-let gameStarted=false;
+let yaw=0,pitch=.22,score=0,completed=[];
+let currentQuestion=-1,questionOpen=false,gameStarted=false;
 const keys={};
 const $=id=>document.getElementById(id);
 
@@ -247,12 +327,13 @@ function updateHud(){
  $('score').textContent=score;
  $('level').textContent=Math.floor(score/30)+1;
  $('progress').style.width=(completed.length/questions.length*100)+'%';
- $('missionName').textContent=completed.length===questions.length?'Tüm görevler tamamlandı!':questions.find((q,i)=>!completed.includes(i))?.title||'Keşif tamamlandı';
- $('missionDesc').textContent=completed.length===questions.length?'Kampüs keşfini tamamladın.':'Sıradaki soru noktasını bul.';
+ const next=questions.find((q,i)=>!completed.includes(i));
+ $('missionName').textContent=next?next.title:'Tüm görevler tamamlandı!';
+ $('missionDesc').textContent=next?'Sıradaki ışıklı soru noktasını bul.':'Kampüs keşfini tamamladın!';
  $('b1').classList.toggle('earned',completed.length>=1);
- $('b2').classList.toggle('earned',completed.length>=2);
- $('b3').classList.toggle('earned',completed.length>=3);
- $('b4').classList.toggle('earned',completed.length>=5);
+ $('b2').classList.toggle('earned',completed.length>=3);
+ $('b3').classList.toggle('earned',completed.length>=6);
+ $('b4').classList.toggle('earned',completed.length===10);
 }
 updateHud();
 
@@ -260,7 +341,7 @@ function openQuestion(index){
  if(questionOpen||completed.includes(index))return;
  currentQuestion=index;questionOpen=true;
  const q=questions[index];
- $('questionTitle').textContent=q.title+' · BİLGİ SORUSU';
+ $('questionTitle').textContent=q.title+' · KEŞİF GÖREVİ';
  $('question').textContent=q.text;
  $('answers').innerHTML='';
  $('feedback').textContent='';
@@ -298,8 +379,8 @@ function answerQuestion(index){
 $('continue').onclick=()=>{
  $('questionBox').style.display='none';questionOpen=false;
  if(completed.length===questions.length){
-  $('hint').textContent='Tebrikler! Kampüs keşfini tamamladın. Toplam puan: '+score;
- }else $('hint').textContent='Sıradaki soru noktasına doğru ilerle.';
+  $('hint').textContent='Tebrikler! 10 görevi tamamladın. Toplam puan: '+score+' / 100';
+ }else $('hint').textContent='Harika! Sıradaki ışıklı noktayı keşfet.';
 };
 
 window.addEventListener('keydown',e=>{keys[e.key.toLowerCase()]=true;});
@@ -313,7 +394,7 @@ document.querySelectorAll('.ctrl').forEach(btn=>{
  });
 });
 
-// Fare ve dokunmatik ekranla 360 derece kamera kontrolü
+// Fare ve dokunmatik ekranla 360 derece kamera
 let dragging=false,lastX=0,lastY=0;
 renderer.domElement.addEventListener('pointerdown',e=>{
  if(questionOpen)return;
@@ -322,8 +403,7 @@ renderer.domElement.addEventListener('pointerdown',e=>{
 });
 renderer.domElement.addEventListener('pointermove',e=>{
  if(!dragging||questionOpen)return;
- const dx=e.clientX-lastX;
- const dy=e.clientY-lastY;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;
  lastX=e.clientX;lastY=e.clientY;
  yaw-=dx*.006;
  pitch-=dy*.004;
@@ -332,7 +412,10 @@ renderer.domElement.addEventListener('pointermove',e=>{
 function stopDrag(){dragging=false;}
 renderer.domElement.addEventListener('pointerup',stopDrag);
 renderer.domElement.addEventListener('pointercancel',stopDrag);
-window.addEventListener('blur',()=>{dragging=false;Object.keys(keys).forEach(k=>keys[k]=false);});
+window.addEventListener('blur',()=>{
+ dragging=false;
+ Object.keys(keys).forEach(k=>keys[k]=false);
+});
 
 $('startBtn').onclick=()=>{
  $('startScreen').style.display='none';
@@ -358,19 +441,21 @@ function animate(){
   if(keys.d||keys.arrowright)side+=1;
 
   if(forward!==0||side!==0){
-   // İleri hareket daima kameranın baktığı yönü takip eder.
    const direction=new THREE.Vector3(
     Math.sin(yaw)*forward+Math.cos(yaw)*side,
     0,
     -Math.cos(yaw)*forward+Math.sin(yaw)*side
    ).normalize();
+
    player.position.addScaledVector(direction,dt*8);
    player.position.x=THREE.MathUtils.clamp(player.position.x,-48,48);
-   player.position.z=THREE.MathUtils.clamp(player.position.z,-65,48);
-   body.rotation.y=Math.atan2(direction.x,direction.z);
+   player.position.z=THREE.MathUtils.clamp(player.position.z,-65,55);
+
+   // Karakter hareket yönüne döner
+   avatar.rotation.y=Math.atan2(direction.x,-direction.z);
   }
 
-  // Kamera oyuncunun arkasında döner; yaw sınırı yoktur.
+  // Kamera karakterin arkasından takip eder
   const distance=8;
   const horizontal=Math.cos(pitch)*distance;
   const targetCamera=new THREE.Vector3(
@@ -379,7 +464,7 @@ function animate(){
    player.position.z+Math.cos(yaw)*horizontal
   );
   camera.position.lerp(targetCamera,.12);
-  camera.lookAt(player.position.x,player.position.y+1.2,player.position.z);
+  camera.lookAt(player.position.x,player.position.y+1.3,player.position.z);
 
   markers.forEach((m,i)=>{
    if(!completed.includes(i)){
