@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İSTE | Kampüs Keşfi</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;overflow:hidden;
+ font-family:Arial,sans-serif;
+ background:#b9d7e8;color:white
+}
+canvas{display:block}
+#hud{
+ position:fixed;inset:0;pointer-events:none;
+}
+.panel{
+ background:rgba(13,27,39,.86);
+ border:1px solid rgba(255,255,255,.16);
+ border-radius:13px;
+ box-shadow:0 5px 20px #0003;
+ backdrop-filter:blur(8px);
+}
+#topbar{
+ position:absolute;top:12px;left:12px;right:12px;
+ display:flex;justify-content:space-between;align-items:center;
+ gap:8px;
+}
+#brand{padding:9px 12px;font-size:13px;font-weight:bold}
+#stats{padding:8px 11px;font-size:12px;line-height:1.6;text-align:right}
+#mission{
+ position:absolute;top:70px;left:12px;
+ width:178px;padding:10px 11px;
+}
+.small-title{font-size:9px;color:#9cc9dc;letter-spacing:1px}
+#missionName{font-size:12px;font-weight:bold;margin:5px 0}
+#missionDesc{font-size:10px;color:#d2e1e9;line-height:1.4}
+.progress-bg{
+ height:4px;background:#ffffff25;border-radius:5px;
+ margin-top:8px;overflow:hidden
+}
+#progress{height:100%;width:0;background:#63d6b1}
+#badges{
+ position:absolute;top:70px;right:12px;
+ display:flex;gap:5px;
+}
+.badge{
+ width:30px;height:30px;border-radius:9px;
+ display:grid;place-items:center;
+ background:#102b3caa;border:1px solid #ffffff25;
+ font-size:15px;opacity:.35;
+}
+.badge.earned{opacity:1;background:#d5a849;color:#18222a}
+#hint{
+ position:absolute;bottom:18px;left:50%;
+ transform:translateX(-50%);
+ padding:9px 14px;font-size:11px;
+ white-space:nowrap;text-align:center;
+}
+#questionBox{
+ display:none;pointer-events:auto;
+ position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ width:min(390px,calc(100% - 28px));
+ padding:18px;
+}
+#questionTitle{
+ font-size:10px;color:#83d8c1;
+ letter-spacing:1px;margin-bottom:9px
+}
+#question{font-size:16px;font-weight:bold;line-height:1.4;margin-bottom:14px}
+.answer{
+ display:block;width:100%;text-align:left;
+ padding:11px 12px;margin:7px 0;
+ border-radius:9px;border:1px solid #ffffff30;
+ background:#ffffff12;color:white;
+ font-size:12px;cursor:pointer;
+}
+.answer:active{background:#2d796a}
+.answer:disabled{opacity:.75;cursor:default}
+#feedback{font-size:12px;min-height:18px;margin:10px 0}
+#continue{
+ display:none;width:100%;padding:10px;
+ border:0;border-radius:9px;
+ background:#65d6b4;color:#102b30;
+ font-weight:bold;cursor:pointer
+}
+#mobileControls{
+ position:absolute;bottom:65px;left:14px;
+ display:none;pointer-events:auto;
+}
+.controlGrid{
+ display:grid;grid-template-columns:42px 42px 42px;
+ grid-template-rows:42px 42px 42px;gap:4px
+}
+.ctrl{
+ border:1px solid #ffffff40;border-radius:10px;
+ background:#102b3ccc;color:white;font-size:17px;
+}
+#lookText{
+ position:absolute;right:14px;bottom:78px;
+ font-size:9px;color:white;opacity:.7
+}
+#startScreen{
+ position:fixed;inset:0;z-index:5;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#102b3b,#315d67);
+ padding:20px;text-align:center
+}
+#startCard{max-width:390px;padding:28px}
+#startCard h1{font-size:28px;margin:8px 0}
+#startCard p{font-size:13px;line-height:1.6;color:#d6e7e9}
+#startBtn{
+ border:0;border-radius:10px;padding:13px 24px;
+ background:#70d8b7;color:#102b30;
+ font-size:14px;font-weight:bold;cursor:pointer
+}
+@media(max-width:600px){
+ #mission{top:65px;width:155px}
+ #badges{top:112px;right:12px}
+ #hint{bottom:12px;font-size:10px}
+ #mobileControls{display:block}
+ #lookText{display:none}
+ #questionBox{top:46%}
+ #question{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+<div id="startScreen">
+ <div id="startCard" class="panel">
+  <div style="font-size:38px">🎓</div>
+  <h1>İSTE Kampüs Keşfi</h1>
+  <p>İskenderun Teknik Üniversitesi kampüsünü keşfet, soruları cevapla, puan kazan ve rozetlerini tamamla.</p>
+  <p><b>Bilgisayar:</b> WASD veya yön tuşları ile hareket et. Fare ile kamerayı çevir.<br>
+  <b>Telefon:</b> Ekrandaki yön tuşlarını kullan.</p>
+  <button id="startBtn">KAMPÜSÜ KEŞFET</button>
+ </div>
+</div>
+
+<div id="hud">
+ <div id="topbar">
+  <div id="brand" class="panel">İSTE · KAMPÜS KEŞFİ</div>
+  <div id="stats" class="panel">
+   <div>⭐ Puan: <b id="score">0</b></div>
+   <div>Seviye: <b id="level">1</b></div>
+  </div>
+ </div>
+
+ <div id="mission" class="panel">
+  <div class="small-title">AKTİF GÖREV</div>
+  <div id="missionName">Kampüsü keşfet</div>
+  <div id="missionDesc">İlk soru noktasına yaklaş.</div>
+  <div class="progress-bg"><div id="progress"></div></div>
+ </div>
+
+ <div id="badges">
+  <div class="badge" id="b1" title="Kampüs Kaşifi">🧭</div>
+  <div class="badge" id="b2" title="Bilgi Avcısı">📚</div>
+  <div class="badge" id="b3" title="Araştırmacı">🔬</div>
+  <div class="badge" id="b4" title="İSTE Uzmanı">🎓</div>
+ </div>
+
+ <div id="hint" class="panel">Bir soru noktasına yaklaşarak keşfe başla.</div>
+
+ <div id="questionBox" class="panel">
+  <div id="questionTitle">KAMPÜS BİLGİ TESTİ</div>
+  <div id="question"></div>
+  <div id="answers"></div>
+  <div id="feedback"></div>
+  <button id="continue">DEVAM ET</button>
+ </div>
+
+ <div id="mobileControls">
+  <div class="controlGrid">
+   <div></div><button class="ctrl" data-key="w">▲</button><div></div>
+   <button class="ctrl" data-key="a">◀</button><button class="ctrl" data-key="s">▼</button><button class="ctrl" data-key="d">▶</button>
+   <div></div><div></div><div></div>
+  </div>
+ </div>
+ <div id="lookText">Fareyi sürükleyerek kamerayı çevirebilirsin.</div>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fc6d8);
+scene.fog = new THREE.Fog(0x9fc6d8,45,145);
+
+const camera = new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,250);
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x526b4b,2));
+
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-35,55,25);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+scene.add(sun);
+
+const mat=(color,roughness=.85)=>new THREE.MeshStandardMaterial({color,roughness});
+const grassMat=mat(0x568b58);
+const pathMat=mat(0xc4c5bd);
+const wallMat=mat(0xe5e5dc);
+const glassMat=new THREE.MeshStandardMaterial({color:0x5c9da9,roughness:.25,metalness:.25});
+const darkMat=mat(0x394b50);
+
+function box(w,h,d,x,y,z,material,shadow=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+ m.position.set(x,y,z);
+ m.castShadow=shadow;m.receiveShadow=true;
+ scene.add(m);return m;
+}
+
+// Zemin
+box(220,.5,220,0,-.4,0,grassMat);
+box(13,.12,115,0,-.08,0,pathMat);
+box(100,.12,10,0,-.07,-5,pathMat);
+box(10,.12,85,-28,-.06,-20,pathMat);
+box(10,.12,85,30,-.06,-20,pathMat);
+
+// Kampüs ana binası
+function building(x,z,w,d,h,name){
+ box(w,h,d,x,h/2,z,wallMat);
+ box(w+.5,.35,d+.5,x,h+.15,z,darkMat);
+ for(let xx=-w/2+2;xx<w/2-1;xx+=3){
+  box(1.7,2.5,.16,x+xx,2.2,z-d/2-.09,glassMat);
+  box(1.7,2.5,.16,x+xx,2.2,z+d/2+.09,glassMat);
+ }
+ box(w*.38,2.4,.35,x,1.3,z-d/2-.3,darkMat);
+ const sign=box(w*.55,.8,.2,x,h*.68,z-d/2-.35,mat(0x1c4d55));
+ const canvas=document.createElement('canvas');
+ canvas.width=512;canvas.height=128;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#1c4d55';ctx.fillRect(0,0,512,128);
+ ctx.fillStyle='white';ctx.font='bold 34px Arial';
+ ctx.textAlign='center';ctx.fillText(name,256,77);
+ const texture=new THREE.CanvasTexture(canvas);
+ const signText=new THREE.Mesh(
+  new THREE.PlaneGeometry(w*.53,.65),
+  new THREE.MeshBasicMaterial({map:texture,transparent:true})
+ );
+ signText.position.set(x,h*.68,z-d/2-.47);
+ scene.add(signText);
+}
+building(0,-34,34,13,9,'İSTE · ÜNİVERSİTE');
+building(-30,-23,18,14,7,'FAKÜLTE');
+building(30,-23,18,14,7,'LABORATUVAR');
+building(-30,17,19,14,6,'KÜTÜPHANE');
+building(30,17,19,14,6,'ÖĞRENCİ İŞLERİ');
+
+// Giriş takı
+box(25,1,1,0,5,24,mat(0x1b4c55));
+box(1,5,1,-12,2.5,24,mat(0x1b4c55));
+box(1,5,1,12,2.5,24,mat(0x1b4c55));
+
+// Havuz
+const pool=new THREE.Mesh(
+ new THREE.BoxGeometry(13,.15,5),
+ new THREE.MeshStandardMaterial({color:0x55b6c6,metalness:.25,roughness:.2})
+);
+pool.position.set(0,.05,9);scene.add(pool);
+
+// Ağaçlar
+function tree(x,z){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.25,.4,2.5,8),mat(0x765039));
+ trunk.position.set(x,1.2,z);trunk.castShadow=true;scene.add(trunk);
+ const crown=new THREE.Mesh(new THREE.SphereGeometry(1.7,10,9),mat(0x34744b));
+ crown.position.set(x,3.2,z);crown.castShadow=true;scene.add(crown);
+}
+for(let i=0;i<24;i++){
+ const x=(i%2===0?-1:1)*(18+Math.floor(i/2)%3*7);
+ const z=-48+Math.floor(i/2)*8;
+ tree(x,z);
+}
+for(let i=0;i<9;i++){
+ tree(-48+i*12,37);
+ tree(-48+i*12,-58);
+}
+
+// Banklar
+function bench(x,z){
+ box(3,.18,.7,x,1,z,mat(0x815b3c));
+ box(3,.18,.7,x,.5,z,mat(0x815b3c));
+ box(.18,1,.18,x-1.2,.5,z,mat(0x3c4646));
+ box(.18,1,.18,x+1.2,.5,z,mat(0x3c4646));
+}
+bench(-9,10);bench(9,10);bench(-18,-5);bench(18,-5);
+
+// Lambalar
+function lamp(x,z){
+ box(.12,4,.12,x,2,z,mat(0x303d3d));
+ const light=new THREE.Mesh(new THREE.SphereGeometry(.28,10,10),mat(0xffe6a2));
+ light.position.set(x,4.1,z);scene.add(light);
+}
+for(let z=-40;z<30;z+=12){lamp(-8,z);lamp(8,z)}
+
+// Soru noktaları
+const questions=[
+ {
+  title:'KÜTÜPHANE',
+  text:'Üniversite kütüphanesinin temel amacı nedir?',
+  options:['Ders çalışmak ve bilgi kaynaklarına erişmek','Yemek servisi yapmak','Spor karşılaşmaları düzenlemek'],
+  correct:0,explain:'Kütüphaneler, öğrencilerin bilgi kaynaklarına ulaşmasını ve araştırma yapmasını sağlar.',
+  pos:[-30,17]
+ },
+ {
+  title:'ÖĞRENCİ İŞLERİ',
+  text:'Öğrenci işleri birimi hangi konuda yardımcı olur?',
+  options:['Öğrenci kayıt ve belge işlemlerinde','Kampüs yollarını onarmada','Laboratuvar deneylerinde'],
+  correct:0,explain:'Öğrenci işleri; kayıt, belge ve öğrencilik işlemleriyle ilgilenir.',
+  pos:[30,17]
+ },
+ {
+  title:'LABORATUVAR',
+  text:'Üniversite laboratuvarlarının temel kullanım amacı nedir?',
+  options:['Uygulama ve deney yapmak','Yemek hazırlamak','Ders programı açıklamak'],
+  correct:0,explain:'Laboratuvarlar, teorik bilgilerin uygulama ve deneylerle desteklenmesini sağlar.',
+  pos:[30,-23]
+ },
+ {
+  title:'FAKÜLTE',
+  text:'Bir fakültenin temel görevi aşağıdakilerden hangisidir?',
+  options:['Akademik eğitim ve öğretim sunmak','Ulaşım hizmeti vermek','Yemek üretmek'],
+  correct:0,explain:'Fakülteler, belirli akademik alanlarda eğitim ve öğretim faaliyetlerini yürütür.',
+  pos:[-30,-23]
+ },
+ {
+  title:'ÖĞRENCİ KULÜPLERİ',
+  text:'Üniversite öğrenci kulüpleri öğrencilere ne kazandırır?',
+  options:['İlgi alanlarını geliştirme ve sosyalleşme fırsatı','Sınavlardan muafiyet','Otomatik ders geçme hakkı'],
+  correct:0,explain:'Öğrenci kulüpleri ilgi alanlarını geliştirmeye ve sosyal iletişime katkı sağlar.',
+  pos:[0,-5]
+ }
+];
+
+const markers=[];
+questions.forEach((q,i)=>{
+ const group=new THREE.Group();
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(1,.1,8,32),
+  new THREE.MeshBasicMaterial({color:0x55e0bf})
+ );
+ ring.rotation.x=Math.PI/2;ring.position.y=.15;group.add(ring);
+ const orb=new THREE.Mesh(
+  new THREE.SphereGeometry(.45,16,16),
+  new THREE.MeshStandardMaterial({color:0x7cf0d1,emissive:0x176b58})
+ );
+ orb.position.y=1.5;group.add(orb);
+ const stem=new THREE.Mesh(
+  new THREE.CylinderGeometry(.04,.04,1.2,8),
+  mat(0xffffff)
+ );
+ stem.position.y=.7;group.add(stem);
+ group.position.set(q.pos[0],0,q.pos[1]);
+ scene.add(group);markers.push(group);
+});
+
+// Oyuncu
+const player=new THREE.Group();
+const body=new THREE.Mesh(
+ new THREE.CapsuleGeometry(.48,.8,5,10),
+ mat(0x254e79)
+);
+body.position.y=1;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(
+ new THREE.SphereGeometry(.34,14,12),
+ mat(0xe5b991)
+);
+head.position.y=1.9;player.add(head);
+player.position.set(0,0,35);
+scene.add(player);
+
+let yaw=0;
+let score=0;
+let completed=[];
+let currentQuestion=-1;
+let questionOpen=false;
+let gameStarted=false;
+const keys={};
+
+const $=id=>document.getElementById(id);
+
+function updateHud(){
+ $('score').textContent=score;
+ $('level').textContent=Math.floor(score/30)+1;
+ $('progress').style.width=(completed.length/questions.length*100)+'%';
+ $('missionName').textContent=completed.length===questions.length?'Tüm görevler tamamlandı!':questions[completed.length].title;
+ $('missionDesc').textContent=completed.length===questions.length?'Kampüs keşfini tamamladın.':'Sıradaki soru noktasını bul.';
+ $('b1').classList.toggle('earned',completed.length>=1);
+ $('b2').classList.toggle('earned',completed.length>=2);
+ $('b3').classList.toggle('earned',completed.length>=3);
+ $('b4').classList.toggle('earned',completed.length>=5);
+}
+updateHud();
+
+function openQuestion(index){
+ if(questionOpen||completed.includes(index))return;
+ currentQuestion=index;questionOpen=true;
+ const q=questions[index];
+ $('questionTitle').textContent=q.title+' · BİLGİ SORUSU';
+ $('question').textContent=q.text;
+ $('answers').innerHTML='';
+ $('feedback').textContent='';
+ $('continue').style.display='none';
+ q.options.forEach((option,i)=>{
+  const btn=document.createElement('button');
+  btn.className='answer';
+  btn.textContent=String.fromCharCode(65+i)+') '+option;
+  btn.onclick=()=>answerQuestion(i);
+  $('answers').appendChild(btn);
+ });
+ $('questionBox').style.display='block';
+ $('hint').textContent='Doğru cevabı seç.';
+}
+
+function answerQuestion(index){
+ const q=questions[currentQuestion];
+ const buttons=[...document.querySelectorAll('.answer')];
+ buttons.forEach(b=>b.disabled=true);
+ if(index===q.correct){
+  score+=10;
+  completed.push(currentQuestion);
+  $('feedback').textContent='Doğru cevap! +10 puan. '+q.explain;
+  $('feedback').style.color='#75e0b9';
+ }else{
+  $('feedback').textContent='Bu cevap doğru değil. Doğru cevap: '+q.options[q.correct]+'. '+q.explain;
+  $('feedback').style.color='#ffd08a';
+ }
+ buttons[q.correct].style.borderColor='#6cdbb5';
+ buttons[q.correct].style.background='#2b806955';
+ $('continue').style.display='block';
+ $('continue').textContent=completed.length===questions.length?'KEŞFİ TAMAMLA':'DEVAM ET';
+ updateHud();
+}
+
+$('continue').onclick=()=>{
+ $('questionBox').style.display='none';
+ questionOpen=false;
+ if(completed.length===questions.length){
+  $('hint').textContent='Tebrikler! Kampüs keşfini tamamladın. Toplam puan: '+score;
+  $('missionName').textContent='Keşif tamamlandı';
+  $('missionDesc').textContent='Tüm soruları cevapladın.';
+ }else{
+  $('hint').textContent='Sıradaki soru noktasına doğru ilerle.';
+ }
+};
+
+// Klavye
+window.addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+});
+window.addEventListener('keyup',e=>{
+ keys[e.key.toLowerCase()]=false;
+});
+
+// Mobil tuşlar
+document.querySelectorAll('.ctrl').forEach(btn=>{
+ const key=btn.dataset.key;
+ btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[key]=true});
+ btn.addEventListener('pointerup',()=>keys[key]=false);
+ btn.addEventListener('pointerleave',()=>keys[key]=false);
+ btn.addEventListener('pointercancel',()=>keys[key]=false);
+});
+
+// Kamera kontrolü
+let dragging=false,lastX=0;
+renderer.domElement.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='mouse'){dragging=true;lastX=e.clientX}
+});
+window.addEventListener('pointerup',()=>dragging=false);
+window.addEventListener('pointermove',e=>{
+ if(dragging&&!questionOpen){
+  yaw-=(e.clientX-lastX)*.005;
+  lastX=e.clientX;
+ }
+});
+
+// Başlat
+$('startBtn').onclick=()=>{
+ $('startScreen').style.display='none';
+ gameStarted=true;
+};
+
+// Oyun döngüsü
+const clock=new THREE.Clock();
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ const time=clock.elapsedTime;
+
+ markers.forEach((m,i)=>{
+  m.children[1].position.y=1.5+Math.sin(time*2+i)*.15;
+  m.rotation.y=time*.5;
+ });
+
+ if(gameStarted&&!questionOpen){
+  let forward=0,side=0;
+  if(keys.w||keys.arrowup)forward+=1;
+  if(keys.s||keys.arrowdown)forward-=1;
+  if(keys.a||keys.arrowleft)side-=1;
+  if(keys.d||keys.arrowright)side+=1;
+  const moving=forward!==0||side!==0;
+  if(moving){
+   const direction=new THREE.Vector3(
+    Math.sin(yaw)*forward+Math.cos(yaw)*side,
+    0,
+    Math.cos(yaw)*forward-Math.sin(yaw)*side
+   ).normalize();
+   player.position.addScaledVector(direction,dt*8);
+   player.position.x=THREE.MathUtils.clamp(player.position.x,-48,48);
+   player.position.z=THREE.MathUtils.clamp(player.position.z,-65,48);
+   body.rotation.y=Math.atan2(direction.x,direction.z);
+  }
+  const target=new THREE.Vector3(
+   player.position.x+Math.sin(yaw)*8,
+   5.2,
+   player.position.z+Math.cos(yaw)*8
+  );
+  camera.position.lerp(target,.09);
+  camera.lookAt(player.position.x,1.2,player.position.z);
+
+  markers.forEach((m,i)=>{
+   if(!completed.includes(i)){
+    const distance=player.position.distanceTo(m.position);
+    if(distance<3.5)openQuestion(i);
+   }
+  });
+ }
+ renderer.render(scene,camera);
+}
+animate();
+
+window.addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
