@@ -3,963 +3,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kampüs Pasaportu | Bir Kampüs, Binlerce Hayal</title>
-
+<title>İSTE | Kampüs Keşfi</title>
 <style>
-:root {
-  --bordo: #791f36;
-  --bordo-acik: #a34d60;
-  --krem: #f8f5f0;
-  --beyaz: #ffffff;
-  --yazi: #282525;
-  --gri: #77716e;
-  --cizgi: #e8e1da;
-  --yesil: #54765e;
-  --golge: 0 12px 35px rgba(49, 30, 30, .07);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  min-height: 100vh;
-  background: var(--krem);
-  color: var(--yazi);
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
-button {
-  font: inherit;
-  cursor: pointer;
-}
-
-.page {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ÜST ALAN */
-header {
-  background: var(--beyaz);
-  border-bottom: 1px solid var(--cizgi);
-  padding: 17px 5%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.brand img {
-  width: 54px;
-  height: 54px;
-  object-fit: contain;
-}
-
-.brand-text strong {
-  display: block;
-  color: var(--bordo);
-  font-size: 17px;
-  letter-spacing: .4px;
-}
-
-.brand-text span {
-  display: block;
-  color: var(--gri);
-  font-size: 11px;
-  letter-spacing: 1.8px;
-  margin-top: 4px;
-}
-
-.header-label {
-  color: var(--gri);
-  font-size: 12px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-/* ANA ALAN */
-main {
-  width: 100%;
-  max-width: 1250px;
-  margin: auto;
-  padding: 45px 5%;
-  flex: 1;
-}
-
-.intro {
-  display: grid;
-  grid-template-columns: 1.2fr .8fr;
-  align-items: center;
-  gap: 35px;
-  margin-bottom: 35px;
-}
-
-.eyebrow {
-  color: var(--bordo-acik);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  margin-bottom: 14px;
-}
-
-h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(35px, 5vw, 59px);
-  line-height: 1.08;
-  font-weight: 500;
-  color: var(--yazi);
-  margin-bottom: 17px;
-}
-
-h1 span {
-  color: var(--bordo);
-}
-
-.intro-text {
-  max-width: 540px;
-  color: var(--gri);
-  line-height: 1.8;
-  font-size: 15px;
-}
-
-.passport {
-  background: var(--bordo);
-  color: white;
-  padding: 27px;
-  min-height: 180px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: var(--golge);
-}
-
-.passport::after {
-  content: "✦";
-  position: absolute;
-  right: 15px;
-  bottom: -55px;
-  font-size: 180px;
-  color: rgba(255,255,255,.07);
-}
-
-.passport small {
-  letter-spacing: 2px;
-  color: #ead5d9;
-  font-size: 10px;
-}
-
-.passport h2 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: 400;
-  margin: 13px 0 23px;
-}
-
-.passport-bottom {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  position: relative;
-  z-index: 1;
-}
-
-.passport-bottom span {
-  font-size: 12px;
-  color: #f0dfe2;
-}
-
-#passportCount {
-  font-size: 25px;
-  font-family: Georgia, serif;
-  color: white;
-}
-
-/* İLERLEME */
-.progress-section {
-  background: white;
-  border: 1px solid var(--cizgi);
-  padding: 19px 22px;
-  margin-bottom: 28px;
-}
-
-.progress-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  font-size: 13px;
-}
-
-.progress-top strong {
-  color: var(--bordo);
-}
-
-.progress-track {
-  height: 7px;
-  background: #eee9e4;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  width: 0%;
-  background: var(--bordo-acik);
-  transition: width .35s ease;
-}
-
-/* OYUN ALANI */
-.game-layout {
-  display: grid;
-  grid-template-columns: .75fr 1.5fr;
-  gap: 24px;
-  align-items: start;
-}
-
-.stations {
-  background: white;
-  border: 1px solid var(--cizgi);
-  padding: 24px;
-}
-
-.section-title {
-  font-family: Georgia, serif;
-  font-size: 22px;
-  font-weight: 500;
-  margin-bottom: 7px;
-}
-
-.section-subtitle {
-  font-size: 12px;
-  color: var(--gri);
-  margin-bottom: 22px;
-  line-height: 1.6;
-}
-
-.station {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  padding: 14px 0;
-  border-top: 1px solid var(--cizgi);
-  opacity: .55;
-}
-
-.station.active,
-.station.completed {
-  opacity: 1;
-}
-
-.station-number {
-  width: 34px;
-  height: 34px;
-  border: 1px solid #d8c9c8;
-  color: var(--bordo);
-  display: grid;
-  place-items: center;
-  font-family: Georgia, serif;
-  flex-shrink: 0;
-}
-
-.station.active .station-number {
-  background: var(--bordo);
-  color: white;
-  border-color: var(--bordo);
-}
-
-.station.completed .station-number {
-  background: #e7eee8;
-  border-color: #e7eee8;
-  color: var(--yesil);
-}
-
-.station-info strong {
-  display: block;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.station-info span {
-  color: var(--gri);
-  font-size: 11px;
-  display: block;
-  margin-top: 4px;
-}
-
-/* SORU KARTI */
-.challenge {
-  background: white;
-  border: 1px solid var(--cizgi);
-  box-shadow: var(--golge);
-  padding: clamp(22px, 4vw, 38px);
-  min-height: 430px;
-}
-
-.challenge-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 25px;
-}
-
-.challenge-tag {
-  color: var(--bordo);
-  background: #f5e9eb;
-  padding: 8px 12px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
-.score {
-  color: var(--gri);
-  font-size: 13px;
-}
-
-.score strong {
-  color: var(--bordo);
-  font-size: 18px;
-  margin-left: 5px;
-}
-
-.challenge h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(24px, 3vw, 33px);
-  font-weight: 500;
-  line-height: 1.25;
-  margin-bottom: 13px;
-}
-
-.question-description {
-  color: var(--gri);
-  font-size: 14px;
-  line-height: 1.7;
-  margin-bottom: 23px;
-}
-
-.question {
-  background: var(--krem);
-  border-left: 3px solid var(--bordo-acik);
-  padding: 17px;
-  line-height: 1.7;
-  font-size: 14px;
-  margin-bottom: 19px;
-}
-
-.answers {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.answer {
-  border: 1px solid var(--cizgi);
-  background: white;
-  color: var(--yazi);
-  padding: 14px;
-  text-align: left;
-  font-size: 13px;
-  line-height: 1.5;
-  transition: .2s;
-}
-
-.answer:hover:not(:disabled) {
-  border-color: var(--bordo);
-  background: #fbf6f5;
-}
-
-.answer:disabled {
-  cursor: default;
-}
-
-.answer.correct {
-  border-color: var(--yesil);
-  background: #edf3ee;
-}
-
-.answer.wrong {
-  border-color: #b75b5b;
-  background: #fbefef;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.primary-btn {
-  border: none;
-  background: var(--bordo);
-  color: white;
-  padding: 13px 21px;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.primary-btn:hover {
-  background: #5e182b;
-}
-
-.secondary-btn {
-  border: 1px solid var(--cizgi);
-  background: white;
-  color: var(--yazi);
-  padding: 13px 18px;
-  font-size: 13px;
-}
-
-.feedback {
-  display: none;
-  margin-top: 18px;
-  padding: 14px 16px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.feedback.success {
-  display: block;
-  background: #edf3ee;
-  color: #365a40;
-}
-
-.feedback.error {
-  display: block;
-  background: #fbefef;
-  color: #923f45;
-}
-
-.hint {
-  display: none;
-  background: #f8f3e9;
-  color: #715a30;
-  padding: 13px 15px;
-  margin-top: 13px;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-/* TAMAMLAMA */
-.finish {
-  display: none;
-  text-align: center;
-  padding: 35px 15px;
-}
-
-.finish-mark {
-  color: var(--bordo);
-  font-size: 42px;
-  margin-bottom: 15px;
-}
-
-.finish h2 {
-  font-family: Georgia, serif;
-  font-size: 35px;
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-
-.finish p {
-  color: var(--gri);
-  line-height: 1.7;
-  font-size: 14px;
-  max-width: 430px;
-  margin: 0 auto 20px;
-}
-
-.finish-score {
-  color: var(--bordo);
-  font-family: Georgia, serif;
-  font-size: 35px;
-  margin: 15px 0 22px;
-}
-
-footer {
-  border-top: 1px solid var(--cizgi);
-  background: white;
-  text-align: center;
-  padding: 19px;
-  color: var(--gri);
-  font-size: 11px;
-  letter-spacing: .6px;
-}
-
-@media (max-width: 760px) {
-  header {
-    padding: 13px 5%;
-  }
-
-  .header-label {
-    display: none;
-  }
-
-  main {
-    padding: 30px 5%;
-  }
-
-  .intro {
-    grid-template-columns: 1fr;
-    gap: 22px;
-  }
-
-  .passport {
-    min-height: 155px;
-  }
-
-  .game-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .stations {
-    padding: 19px;
-  }
-
-  .station-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 15px;
-  }
-
-  .challenge {
-    min-height: auto;
-  }
-}
-
-@media (max-width: 430px) {
-  .brand img {
-    width: 43px;
-    height: 43px;
-  }
-
-  .brand-text strong {
-    font-size: 14px;
-  }
-
-  .brand-text span {
-    font-size: 9px;
-  }
-
-  .answers {
-    grid-template-columns: 1fr;
-  }
-
-  .station-list {
-    grid-template-columns: 1fr;
-  }
-
-  .challenge-top {
-    align-items: flex-start;
-  }
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#101b27;font-family:Arial,sans-serif;color:white}
+canvas{display:block}
+#hud{position:fixed;inset:0;pointer-events:none}
+.panel{background:rgba(12,25,39,.88);border:1px solid #49647a;border-radius:14px;padding:13px;backdrop-filter:blur(8px)}
+#top{position:absolute;top:15px;left:15px;right:15px;display:flex;justify-content:space-between;gap:10px}
+#brand{font-size:19px;font-weight:bold;color:#70e0c0}
+#stats{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.stat{padding:9px 12px;background:#20384b;border-radius:10px;font-size:13px}
+#mission{position:absolute;top:100px;left:15px;width:260px}
+#mission h3{margin:0 0 9px;color:#70e0c0}
+#mission p{font-size:13px;line-height:1.5;margin:5px 0}
+#progress{height:7px;background:#33495a;border-radius:8px;margin-top:10px;overflow:hidden}
+#bar{height:100%;width:0;background:#70e0c0;transition:.3s}
+#bottom{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);text-align:center;width:min(90%,480px)}
+#message{font-size:14px;margin-bottom:9px}
+#hint{font-size:12px;color:#c7d7e3}
+#achievements{position:absolute;right:15px;top:100px;width:220px}
+#achievements h3{color:#f4d17b;margin:0 0 10px}
+.badge{padding:8px;margin:6px 0;background:#24394b;border-radius:8px;font-size:12px}
+.locked{opacity:.35}
+#map{position:absolute;right:15px;bottom:15px;width:145px;height:105px;border-radius:10px;background:#193142;border:1px solid #688096;padding:8px;font-size:11px}
+#interaction{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);background:#142a3d;padding:12px 18px;border:1px solid #70e0c0;border-radius:12px;display:none;text-align:center}
+#interaction button{pointer-events:auto;border:0;border-radius:8px;padding:10px 18px;background:#70e0c0;color:#102536;font-weight:bold;margin-top:8px}
+#notice{position:absolute;left:50%;top:20%;transform:translateX(-50%);background:#173a42;padding:13px 22px;border-radius:12px;display:none}
+#mobile{position:absolute;bottom:15px;left:15px;display:none;pointer-events:auto}
+#mobile button{background:#263e52;color:white;border:1px solid #70899c;border-radius:10px;padding:13px;margin:2px;font-size:18px}
+@media(max-width:700px){
+ #achievements{display:none}#mission{top:90px;width:210px}
+ #mobile{display:block}#bottom{bottom:125px}
+ #top{font-size:12px}#brand{font-size:15px}
 }
 </style>
 </head>
-
 <body>
-<div class="page">
-
-<header>
-  <div class="brand">
-    <img src="kampus-amblemi.jpg" alt="Üniversite amblemi"
-         onerror="this.style.display='none'">
-    <div class="brand-text">
-      <strong>KAMPÜS PASAPORTU</strong>
-      <span>İSKENDERUN TEKNİK ÜNİVERSİTESİ</span>
-    </div>
+<div id="hud">
+ <div id="top">
+  <div class="panel"><div id="brand">✦ İSTE KAMPÜS KEŞFİ</div><small>Üniversite maceran başlıyor!</small></div>
+  <div id="stats">
+   <div class="stat">⭐ Puan: <b id="score">0</b></div>
+   <div class="stat">🏅 Seviye: <b id="level">1</b></div>
+   <div class="stat">🎖️ Rozet: <b id="badgeCount">0</b></div>
   </div>
-  <div class="header-label">Keşfet · Öğren · İlerle</div>
-</header>
-
-<main>
-
-  <section class="intro">
-    <div>
-      <div class="eyebrow">Kampüs keşif yolculuğu</div>
-      <h1>Bir Kampüs,<br><span>Binlerce Hayal.</span></h1>
-      <p class="intro-text">
-        Kampüsü tanımaya hazır mısın? İpuçlarını takip et,
-        soruları doğru cevapla ve keşif pasaportundaki
-        durakları birer birer tamamla. Her doğru cevap
-        seni yeni bir keşfe yaklaştıracak.
-      </p>
-    </div>
-
-    <div class="passport">
-      <small>İSKENDERUN TEKNİK ÜNİVERSİTESİ</small>
-      <h2>Keşif Pasaportu</h2>
-      <div class="passport-bottom">
-        <span>Kampüs yolculuğun başladı.</span>
-        <strong id="passportCount">0 / 4</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="progress-section">
-    <div class="progress-top">
-      <span>Keşif ilerlemen</span>
-      <strong id="progressText">%0 tamamlandı</strong>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
-    </div>
-  </section>
-
-  <section class="game-layout">
-
-    <aside class="stations">
-      <h2 class="section-title">Keşif Durakları</h2>
-      <p class="section-subtitle">
-        Her durağı tamamladığında sıradaki keşif açılır.
-      </p>
-      <div class="station-list" id="stationList"></div>
-    </aside>
-
-    <section class="challenge">
-
-      <div id="gameContent">
-        <div class="challenge-top">
-          <span class="challenge-tag" id="stationTag">1. DURAK</span>
-          <div class="score">Puanın <strong id="score">0</strong></div>
-        </div>
-
-        <h2 id="stationTitle">Kampüs yolculuğuna hoş geldin!</h2>
-        <p class="question-description" id="stationDescription">
-          İlk durağını keşfetmek için aşağıdaki ipucunu oku.
-        </p>
-
-        <div class="question" id="questionText"></div>
-
-        <div class="answers" id="answers"></div>
-
-        <div class="actions">
-          <button class="secondary-btn" id="hintButton" onclick="showHint()">
-            İpucu al
-          </button>
-          <button class="primary-btn" id="nextButton"
-                  onclick="nextStation()" style="display:none">
-            Sonraki durağa geç →
-          </button>
-        </div>
-
-        <div class="hint" id="hintBox"></div>
-        <div class="feedback" id="feedback"></div>
-      </div>
-
-      <div class="finish" id="finishScreen">
-        <div class="finish-mark">✦</div>
-        <h2>Tebrikler!</h2>
-        <p>
-          Kampüs keşif yolculuğunu tamamladın.
-          Artık kampüsünü tanımaya bir adım daha yakınsın.
-        </p>
-        <div class="finish-score" id="finalScore">0 PUAN</div>
-        <p>Bir Kampüs, Binlerce Hayal.</p>
-        <button class="primary-btn" onclick="restartGame()">
-          Yeniden keşfet
-        </button>
-      </div>
-
-    </section>
-  </section>
-</main>
-
-<footer>
-  BİR KAMPÜS, BİNLERCE HAYAL · KAMPÜS PASAPORTU
-</footer>
-
+ </div>
+ <div id="mission" class="panel">
+  <h3>📍 AKTİF GÖREV</h3>
+  <b id="questTitle">Kampüse hoş geldin!</b>
+  <p id="questText">Öğrenci rehberini bul ve ilk görevini başlat.</p>
+  <div id="progress"><div id="bar"></div></div>
+  <p id="questCount">Görev: 0 / 5</p>
+ </div>
+ <div id="achievements" class="panel">
+  <h3>🏆 BAŞARILAR</h3>
+  <div id="badgeList">
+   <div class="badge locked">🔒 İlk Adım</div>
+   <div class="badge locked">🔒 Kampüs Kaşifi</div>
+   <div class="badge locked">🔒 Görev Ustası</div>
+   <div class="badge locked">🔒 İSTE Yıldızı</div>
+  </div>
+ </div>
+ <div id="interaction">
+  <div id="interactionText">Görev noktası</div>
+  <button id="interactBtn">E - ETKİLEŞİM</button>
+ </div>
+ <div id="notice"></div>
+ <div id="bottom" class="panel">
+  <div id="message">Kampüsü keşfetmeye başla!</div>
+  <div id="hint">W A S D: Hareket · Fare: Kamerayı döndür · E: Etkileşim</div>
+ </div>
+ <div id="map">🗺️ KEŞİF HARİTASI<br><br>🟢 Sen<br>⭐ Görev noktaları<br>🔒 Kilitli alanlar</div>
+ <div id="mobile">
+  <button data-key="w">▲</button><br>
+  <button data-key="a">◀</button>
+  <button data-key="s">▼</button>
+  <button data-key="d">▶</button>
+ </div>
 </div>
 
-<script>
-const stations = [
-  {
-    title: "Kütüphane Bilgi Keşif Merkezi",
-    short: "Kütüphane",
-    description: "Bilginin ve araştırmanın buluştuğu durağı keşfet.",
-    question: "Ders çalışmak, araştırma yapmak ve kaynaklara ulaşmak için hangi mekân tercih edilir?",
-    answers: [
-      "Kütüphane",
-      "Spor alanı",
-      "Otopark",
-      "Yemekhane"
-    ],
-    correct: 0,
-    hint: "Kitapların, kaynakların ve sessiz çalışma alanlarının bulunduğu yeri düşün."
-  },
-  {
-    title: "Gastronomi ve Fuar Merkezi",
-    short: "Gastronomi ve Fuar",
-    description: "Üniversitenin etkinlik ve gastronomi dünyasına göz at.",
-    question: "Gastronomi kavramı en çok hangi alanla ilgilidir?",
-    answers: [
-      "Deniz ulaşımı",
-      "Yemek kültürü ve mutfak sanatı",
-      "Bilgisayar donanımı",
-      "Mimari çizim"
-    ],
-    correct: 1,
-    hint: "Yemek kültürü, lezzet ve mutfak sanatıyla ilgili bir alan."
-  },
-  {
-    title: "Mimarlık Fakültesi",
-    short: "Mimarlık Fakültesi",
-    description: "Tasarımın, çizimin ve mekân düşüncesinin izini sür.",
-    question: "Mimarlık eğitiminin temel çalışma alanlarından biri hangisidir?",
-    answers: [
-      "Yapı ve mekân tasarımı",
-      "Bitki hastalıkları",
-      "Deniz canlılarının sınıflandırılması",
-      "Muhasebe kayıtları"
-    ],
-    correct: 0,
-    hint: "Binaların ve yaşam alanlarının tasarlanmasıyla ilgilidir."
-  },
-  {
-    title: "Barbaros Hayrettin Gemi İnşaatı ve Denizcilik Fakültesi",
-    short: "Denizcilik Fakültesi",
-    description: "Denizcilik ve gemi inşaatı alanını tanı.",
-    question: "Gemi inşaatı alanı temel olarak hangi konuyla ilgilenir?",
-    answers: [
-      "Gemi tasarımı ve yapımı",
-      "Moda tasarımı",
-      "Tarım ürünleri",
-      "Müzik eğitimi"
-    ],
-    correct: 0,
-    hint: "Deniz araçlarının tasarlanması ve inşa edilmesiyle ilgilidir."
-  }
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9bc5d5);
+scene.fog=new THREE.Fog(0x9bc5d5,45,115);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,200);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x526b5b,2));
+const sun=new THREE.DirectionalLight(0xffffff,2.2);
+sun.position.set(-25,40,20);
+sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+scene.add(sun);
+
+const mat=(color)=>new THREE.MeshStandardMaterial({color,roughness:.85});
+const grass=mat(0x648b65),concrete=mat(0xc6c9c1);
+const dark=mat(0x405768),glass= new THREE.MeshStandardMaterial({color:0x83c4d4,roughness:.25});
+const white=mat(0xf1eee4),wood=mat(0x936d4b);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(150,150),grass);
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+
+function box(x,y,z,w,h,d,m){
+ const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);
+ o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;scene.add(o);return o;
+}
+function building(x,z,w,d,h,color,name){
+ box(x,h/2,z,w,h,d,mat(color));
+ box(x,h+.18,z,w+.5,.35,d+.5,white);
+ for(let a=-w/2+1;a<w/2-1;a+=2.1)
+  for(let y=1.6;y<h-1;y+=2.1)
+   box(x+a,y,z-d/2-.025,.95,1.2,.08,glass);
+ box(x,h+.65,z,Math.min(w-2,10),.7,.3,dark);
+ const c=document.createElement('canvas');c.width=512;c.height=128;
+ const ctx=c.getContext('2d');ctx.fillStyle='#20394c';ctx.fillRect(0,0,512,128);
+ ctx.fillStyle='#ffffff';ctx.font='bold 37px Arial';ctx.textAlign='center';
+ ctx.fillText(name,256,79);
+ const tex=new THREE.CanvasTexture(c);
+ const sign=new THREE.Mesh(new THREE.PlaneGeometry(Math.min(w-1,12),1.5),new THREE.MeshBasicMaterial({map:tex}));
+ sign.position.set(x,h+.7,z-d/2-.22);scene.add(sign);
+}
+building(-16,-13,17,12,8,0xd4c6a8,'ÖĞRENCİ MERKEZİ');
+building(13,-15,18,13,10,0xd4d9dc,'KÜTÜPHANE');
+building(-16,17,18,13,9,0xb9c9cf,'TASARIM ATÖLYESİ');
+building(15,17,18,13,8,0xd3c3a6,'ETKİNLİK ALANI');
+
+box(0,.05,0,9,.1,85,concrete);
+box(0,.06,0,65,.1,8,concrete);
+box(0,.08,-34,70,.1,7,concrete);
+
+function tree(x,z){
+ const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.22,.3,2,8),wood);
+ trunk.position.set(x,1,z);trunk.castShadow=true;scene.add(trunk);
+ const leaves=new THREE.Mesh(new THREE.SphereGeometry(1.35,9,8),mat(0x34734a));
+ leaves.position.set(x,3,z);leaves.castShadow=true;scene.add(leaves);
+}
+for(let x=-36;x<=36;x+=8){tree(x,-29);tree(x,30);}
+for(let z=-25;z<=25;z+=9){tree(-31,z);tree(31,z);}
+
+function path(x,z,w,d){
+ const p=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),concrete);
+ p.position.set(x,.1,z);p.receiveShadow=true;scene.add(p);
+}
+path(-16,0,5,30);path(14,0,5,30);
+path(0,-14,30,4);path(0,17,30,4);
+
+// Oyuncu
+const player=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CapsuleGeometry(.48,.9,4,8),mat(0x247caa));
+body.position.y=1;body.castShadow=true;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.36,16,12),mat(0xe4b995));
+head.position.y=1.95;player.add(head);
+const backpack=new THREE.Mesh(new THREE.BoxGeometry(.55,.65,.25),mat(0xe5a33b));
+backpack.position.set(0,1.05,.48);player.add(backpack);
+scene.add(player);
+player.position.set(0,0,29);
+
+const points=[
+ {name:'Öğrenci Rehberi',x:0,z:23,task:'Rehberle konuş ve kampüs maceranı başlat.',done:false},
+ {name:'Kütüphane',x:13,z:-7,task:'Kütüphaneyi keşfet. Bilgi kartını bul.',done:false},
+ {name:'Tasarım Atölyesi',x:-16,z:8,task:'Tasarım görevini tamamla: yaratıcı bir kampüs fikri keşfet.',done:false},
+ {name:'Öğrenci Merkezi',x:-16,z:-7,task:'Öğrenci merkezinde sosyal yaşam görevini tamamla.',done:false},
+ {name:'Etkinlik Alanı',x:15,z:8,task:'Son görevi tamamla ve İSTE yıldızı rozetini kazan!',done:false}
 ];
 
-let current = 0;
-let score = 0;
-let completed = [];
-let answered = false;
-let hintUsed = false;
+const markers=[];
+points.forEach((p,i)=>{
+ const g=new THREE.Group();
+ const ring=new THREE.Mesh(new THREE.TorusGeometry(1,.12,8,32),mat(0xffd35e));
+ ring.rotation.x=Math.PI/2;ring.position.y=.25;g.add(ring);
+ const orb=new THREE.Mesh(new THREE.SphereGeometry(.3,16,12),mat(0xffd35e));
+ orb.position.y=1.3;g.add(orb);
+ g.position.set(p.x,0,p.z);scene.add(g);markers.push(g);
+});
 
-const STORAGE_KEY = "isteKampusPasaportu_v1";
+let score=0,done=0,near=null,keys={},yaw=0,level=1;
+let mouseDown=false,lastX=0;
+const badges=[];
+const $=id=>document.getElementById(id);
 
-function saveGame() {
-  const data = {
-    current,
-    score,
-    completed
-  };
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+function notify(t){
+ $('notice').textContent=t;$('notice').style.display='block';
+ setTimeout(()=>$('notice').style.display='none',2600);
 }
-
-function loadGame() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-
-  if (saved) {
-    try {
-      const data = JSON.parse(saved);
-      current = Math.min(data.current || 0, stations.length - 1);
-      score = data.score || 0;
-      completed = Array.isArray(data.completed) ? data.completed : [];
-    } catch (error) {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  }
-
-  if (completed.length === stations.length) {
-    showFinish();
-  } else {
-    current = completed.length;
-    renderGame();
-  }
+function updateUI(){
+ $('score').textContent=score;
+ level=Math.floor(score/100)+1;
+ $('level').textContent=level;
+ $('badgeCount').textContent=badges.length;
+ $('questCount').textContent=`Görev: ${done} / 5`;
+ $('bar').style.width=(done/5*100)+'%';
+ $('badgeList').innerHTML=[
+ ['🌱 İlk Adım',done>=1],
+ ['🧭 Kampüs Kaşifi',done>=2],
+ ['⭐ Görev Ustası',done>=4],
+ ['🏆 İSTE Yıldızı',done>=5]
+ ].map(b=>`<div class="badge ${b[1]?'':'locked'}">${b[1]?'🏅':'🔒'} ${b[0]}</div>`).join('');
 }
-
-function renderStations() {
-  const list = document.getElementById("stationList");
-  list.innerHTML = "";
-
-  stations.forEach((station, index) => {
-    const isCompleted = completed.includes(index);
-    const isActive = index === current && !isCompleted;
-    const locked = index > completed.length;
-
-    const item = document.createElement("div");
-    item.className = "station";
-
-    if (isCompleted) item.classList.add("completed");
-    if (isActive) item.classList.add("active");
-
-    const number = isCompleted ? "✓" : String(index + 1);
-    const status = isCompleted
-      ? "Tamamlandı"
-      : isActive
-        ? "Şu an buradasın"
-        : "Kilitli durak";
-
-    item.innerHTML = `
-      <div class="station-number">${number}</div>
-      <div class="station-info">
-        <strong>${station.short}</strong>
-        <span>${status}</span>
-      </div>
-    `;
-
-    list.appendChild(item);
-  });
-
-  const count = completed.length;
-  const percent = Math.round((count / stations.length) * 100);
-
-  document.getElementById("passportCount").textContent =
-    count + " / " + stations.length;
-
-  document.getElementById("progressText").textContent =
-    "%" + percent + " tamamlandı";
-
-  document.getElementById("progressFill").style.width = percent + "%";
-  document.getElementById("score").textContent = score;
+function updateQuest(){
+ if(done===5){
+ $('questTitle').textContent='🏆 TÜM GÖREVLER TAMAMLANDI!';
+ $('questText').textContent='İSTE Kampüs Kaşifi oldun. Tebrikler!';
+ }else{
+ $('questTitle').textContent=points[done].name;
+ $('questText').textContent=points[done].task;
+ }
+ updateUI();
 }
-
-function renderGame() {
-  if (completed.length === stations.length) {
-    showFinish();
-    return;
-  }
-
-  answered = false;
-  hintUsed = false;
-
-  const station = stations[current];
-
-  document.getElementById("gameContent").style.display = "block";
-  document.getElementById("finishScreen").style.display = "none";
-
-  document.getElementById("stationTag").textContent =
-    (current + 1) + ". DURAK";
-
-  document.getElementById("stationTitle").textContent = station.title;
-  document.getElementById("stationDescription").textContent =
-    station.description;
-  document.getElementById("questionText").textContent =
-    station.question;
-
-  document.getElementById("hintBox").style.display = "none";
-  document.getElementById("hintBox").textContent = "";
-
-  const feedback = document.getElementById("feedback");
-  feedback.className = "feedback";
-  feedback.textContent = "";
-
-  document.getElementById("nextButton").style.display = "none";
-  document.getElementById("hintButton").style.display = "inline-block";
-
-  const answers = document.getElementById("answers");
-  answers.innerHTML = "";
-
-  station.answers.forEach((answer, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.textContent = answer;
-    button.onclick = () => checkAnswer(index, button);
-    answers.appendChild(button);
-  });
-
-  renderStations();
-  saveGame();
+function interact(){
+ if(!near)return;
+ if(near!==points[done]){notify('Önce aktif görevini tamamla!');return;}
+ near.done=true;done++;score+=100;
+ badges.push(done);
+ notify('🎉 Görev tamamlandı! +100 puan');
+ $('message').textContent=near.name+' görevi tamamlandı!';
+ if(done<5){
+  updateQuest();
+ }else{
+  updateQuest();
+  notify('🏆 İSTE YILDIZI KAZANILDI!');
+ }
 }
+$('interactBtn').onclick=interact;
+addEventListener('keydown',e=>{
+ keys[e.key.toLowerCase()]=true;
+ if(e.key.toLowerCase()==='e')interact();
+});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+renderer.domElement.addEventListener('mousedown',e=>{mouseDown=true;lastX=e.clientX});
+addEventListener('mouseup',()=>mouseDown=false);
+addEventListener('mousemove',e=>{
+ if(mouseDown){yaw-=(e.clientX-lastX)*.005;lastX=e.clientX;}
+});
+document.querySelectorAll('#mobile button').forEach(b=>{
+ b.addEventListener('touchstart',e=>{e.preventDefault();keys[b.dataset.key]=true});
+ b.addEventListener('touchend',()=>keys[b.dataset.key]=false);
+});
 
-function checkAnswer(selected, selectedButton) {
-  if (answered) return;
+const clock=new THREE.Clock();
+const cameraOffset=new THREE.Vector3(0,7,11);
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),.04);
+ const forward=new THREE.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+ const right=new THREE.Vector3(Math.cos(yaw),0,-Math.sin(yaw));
+ const move=new THREE.Vector3();
+ if(keys.w||keys.arrowup)move.add(forward);
+ if(keys.s||keys.arrowdown)move.sub(forward);
+ if(keys.d||keys.arrowright)move.add(right);
+ if(keys.a||keys.arrowleft)move.sub(right);
+ if(move.length()>0){
+  move.normalize();
+  player.position.addScaledVector(move,8*dt);
+  player.rotation.y=Math.atan2(move.x,move.z);
+ }
+ player.position.x=THREE.MathUtils.clamp(player.position.x,-39,39);
+ player.position.z=THREE.MathUtils.clamp(player.position.z,-39,39);
 
-  const station = stations[current];
-  const buttons = document.querySelectorAll(".answer");
-  const feedback = document.getElementById("feedback");
+ near=null;
+ points.forEach((p,i)=>{
+  const dist=Math.hypot(player.position.x-p.x,player.position.z-p.z);
+  markers[i].visible=i<=done;
+  markers[i].position.y=.12+Math.sin(clock.elapsedTime*2+i)*.13;
+  markers[i].rotation.y=clock.elapsedTime*.7;
+  if(i===done&&dist<4)near=p;
+ });
+ $('interaction').style.display=near?'block':'none';
+ if(near)$('interactionText').textContent=near.name+' — E ile etkileşime geç';
 
-  if (selected === station.correct) {
-    answered = true;
-    score += 25;
-    completed.push(current);
-
-    selectedButton.classList.add("correct");
-
-    feedback.className = "feedback success";
-    feedback.textContent =
-      "Harika! Doğru cevap. Bu durağı tamamladın. Yeni keşif seni bekliyor.";
-
-    buttons.forEach(button => button.disabled = true);
-
-    document.getElementById("hintButton").style.display = "none";
-    document.getElementById("nextButton").style.display = "inline-block";
-
-    renderStations();
-    saveGame();
-
-  } else {
-    selectedButton.classList.add("wrong");
-    selectedButton.disabled = true;
-
-    feedback.className = "feedback error";
-    feedback.textContent =
-      "Bu cevap doğru değil. Diğer seçenekleri tekrar değerlendirebilirsin.";
-  }
+ const target=player.position.clone().add(new THREE.Vector3(
+  Math.sin(yaw)*cameraOffset.z,
+  cameraOffset.y,
+  Math.cos(yaw)*cameraOffset.z
+ ));
+ camera.position.lerp(target,.09);
+ camera.lookAt(player.position.x,1.1,player.position.z);
+ renderer.render(scene,camera);
 }
-
-function showHint() {
-  if (hintUsed || answered) return;
-
-  hintUsed = true;
-  const station = stations[current];
-
-  const hintBox = document.getElementById("hintBox");
-  hintBox.textContent = "İPUCU: " + station.hint;
-  hintBox.style.display = "block";
-
-  score = Math.max(0, score - 5);
-  document.getElementById("score").textContent = score;
-
-  saveGame();
-}
-
-function nextStation() {
-  if (!answered) return;
-
-  if (completed.length === stations.length) {
-    showFinish();
-    saveGame();
-    return;
-  }
-
-  current = completed.length;
-  renderGame();
-}
-
-function showFinish() {
-  document.getElementById("gameContent").style.display = "none";
-  document.getElementById("finishScreen").style.display = "block";
-  document.getElementById("finalScore").textContent = score + " PUAN";
-
-  renderStations();
-  saveGame();
-}
-
-function restartGame() {
-  current = 0;
-  score = 0;
-  completed = [];
-  answered = false;
-  hintUsed = false;
-
-  localStorage.removeItem(STORAGE_KEY);
-  renderGame();
-}
-
-loadGame();
+updateQuest();
+animate();
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
 </script>
-
 </body>
-</html>
+</html>#realGallery{
+ position:fixed;inset:5%;z-index:20;
+ display:none;background:#102333;
+ border:1px solid #70e0c0;border-radius:18px;
+ padding:15px;overflow:auto;
+}
+#realGallery iframe{
+ width:100%;height:65vh;border:0;
+ border-radius:12px;background:white;
+}
+.galleryButtons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.galleryButtons button,#closeGallery{
+ padding:10px 14px;border:0;border-radius:9px;
+ background:#70e0c0;color:#102333;font-weight:bold;
+}
+#galleryOpen{
+ position:fixed;right:15px;bottom:135px;
+ z-index:10;background:#70e0c0;color:#102333;
+ border:0;border-radius:10px;padding:12px;font-weight:bold;
+}
